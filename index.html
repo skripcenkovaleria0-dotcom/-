@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>バリ — учитель японского</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#211d19;
+    --paper:#f1e7d6;
+    --paper-dark:#e6d9c2;
+    --red:#a3283b;
+    --red-dark:#7c1e2c;
+    --gold:#b6925a;
+    --sakura:#eed7d2;
+  }
+
+  *{box-sizing:border-box;}
+
+  html,body{
+    margin:0;
+    padding:0;
+    min-height:100vh;
+    background:
+      radial-gradient(ellipse at top, #2a2521 0%, #171412 65%);
+    font-family:'Manrope', sans-serif;
+    color:var(--ink);
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+
+  .stage{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:32px 18px;
+    position:relative;
+  }
+
+  /* falling petals */
+  .petal{
+    position:fixed;
+    top:-5%;
+    width:14px;
+    height:14px;
+    background:var(--sakura);
+    border-radius:0 60% 0 60%;
+    opacity:.55;
+    pointer-events:none;
+    animation:fall linear infinite;
+    z-index:0;
+  }
+  @keyframes fall{
+    0%{ transform:translateY(0) translateX(0) rotate(0deg); }
+    100%{ transform:translateY(110vh) translateX(40px) rotate(300deg); }
+  }
+  @media (prefers-reduced-motion: reduce){
+    .petal{ animation:none; display:none; }
+  }
+
+  .scroll{
+    position:relative;
+    z-index:1;
+    width:100%;
+    max-width:420px;
+    background:
+      linear-gradient(180deg, var(--paper) 0%, var(--paper-dark) 100%);
+    border-radius:2px;
+    box-shadow:
+      0 30px 60px -20px rgba(0,0,0,.55),
+      0 0 0 1px rgba(0,0,0,.04);
+    padding:44px 34px 36px;
+    text-align:center;
+  }
+
+  .scroll::before{
+    content:'';
+    position:absolute;
+    left:0; top:0; bottom:0;
+    width:6px;
+    background:linear-gradient(180deg, var(--red) 0%, var(--red-dark) 100%);
+  }
+
+  .hanko{
+    width:54px;
+    height:54px;
+    margin:0 auto 22px;
+    background:var(--red);
+    border-radius:6px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    box-shadow:0 6px 14px -6px rgba(163,40,59,.6);
+    transform:rotate(-3deg);
+  }
+  .hanko span{
+    font-family:'Shippori Mincho', serif;
+    font-weight:800;
+    color:#f2e6d8;
+    font-size:22px;
+    line-height:1;
+    writing-mode:vertical-rl;
+  }
+
+  h1{
+    font-family:'Shippori Mincho', serif;
+    font-weight:800;
+    font-size:44px;
+    margin:0 0 6px;
+    color:var(--ink);
+    letter-spacing:1px;
+  }
+
+  .role-jp{
+    font-family:'Zen Kaku Gothic New', sans-serif;
+    font-size:15px;
+    letter-spacing:4px;
+    color:var(--red);
+    margin:0 0 4px;
+  }
+
+  .role-ru{
+    font-size:14px;
+    color:#5a5148;
+    margin:0 0 22px;
+    letter-spacing:.3px;
+  }
+
+  .divider{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin:0 0 26px;
+    color:var(--gold);
+  }
+  .divider::before, .divider::after{
+    content:'';
+    flex:1;
+    height:1px;
+    background:linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+  .divider span{ font-size:12px; }
+
+  .tagline{
+    font-size:15px;
+    line-height:1.6;
+    color:#4a4038;
+    margin:0 0 30px;
+    padding:0 4px;
+  }
+
+  .links{
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+  }
+
+  .link-btn{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    text-decoration:none;
+    color:var(--ink);
+    background:rgba(255,255,255,.35);
+    border:1px solid rgba(163,40,59,.18);
+    border-radius:4px;
+    padding:14px 18px;
+    position:relative;
+    overflow:hidden;
+    transition:border-color .25s ease, background .25s ease, transform .2s ease;
+    text-align:left;
+  }
+  .link-btn:hover{
+    border-color:var(--red);
+    background:rgba(255,255,255,.6);
+    transform:translateX(2px);
+  }
+  .link-btn::after{
+    content:'';
+    position:absolute;
+    left:18px; right:18px; bottom:0;
+    height:2px;
+    background:var(--red);
+    transform:scaleX(0);
+    transform-origin:left;
+    transition:transform .3s ease;
+  }
+  .link-btn:hover::after{ transform:scaleX(1); }
+
+  .kanji-tag{
+    font-family:'Shippori Mincho', serif;
+    font-weight:700;
+    font-size:19px;
+    color:var(--red);
+    min-width:30px;
+  }
+
+  .link-text{ display:flex; flex-direction:column; }
+  .link-text .name{ font-weight:700; font-size:15px; }
+  .link-text .sub{ font-size:12px; color:#7a6e60; margin-top:1px; }
+
+  footer{
+    margin-top:32px;
+    font-size:12px;
+    color:#8a7d6c;
+    letter-spacing:.5px;
+  }
+
+  @media (max-width:400px){
+    h1{ font-size:36px; }
+    .scroll{ padding:36px 22px 30px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="stage">
+  <div class="scroll">
+    <div class="hanko"><span>バリ</span></div>
+
+    <h1>バリ</h1>
+    <p class="role-jp">日本語教師</p>
+    <p class="role-ru">Учитель японского языка</p>
+
+    <div class="divider"><span>頑張って</span></div>
+
+    <p class="tagline">
+      Помогаю говорить по-японски с нуля — от хираганы<br>
+      до первых фраз. Онлайн-занятия и материалы для N5.
+    </p>
+
+    <div class="links">
+      <a class="link-btn" href="https://instagram.com/your_username" target="_blank" rel="noopener">
+        <span class="kanji-tag">写</span>
+        <span class="link-text">
+          <span class="name">Instagram</span>
+          <span class="sub">фото уроков и жизнь в Японии</span>
+        </span>
+      </a>
+
+      <a class="link-btn" href="https://t.me/your_username" target="_blank" rel="noopener">
+        <span class="kanji-tag">話</span>
+        <span class="link-text">
+          <span class="name">Telegram</span>
+          <span class="sub">канал и личные сообщения</span>
+        </span>
+      </a>
+
+      <a class="link-btn" href="https://wa.me/000000000000" target="_blank" rel="noopener">
+        <span class="kanji-tag">約</span>
+        <span class="link-text">
+          <span class="name">Записаться на урок</span>
+          <span class="sub">WhatsApp</span>
+        </span>
+      </a>
+    </div>
+
+    <footer>バリ先生 · 日本語レッスン</footer>
+  </div>
+</div>
+
+<script>
+  // decorative falling sakura petals
+  const stage = document.querySelector('.stage');
+  const total = 7;
+  for(let i=0;i<total;i++){
+    const p = document.createElement('div');
+    p.className = 'petal';
+    p.style.left = Math.random()*100 + 'vw';
+    p.style.animationDuration = (9 + Math.random()*8) + 's';
+    p.style.animationDelay = (Math.random()*10) + 's';
+    p.style.width = p.style.height = (8 + Math.random()*8) + 'px';
+    document.body.appendChild(p);
+  }
+</script>
+
+</body>
+</html>
